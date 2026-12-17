@@ -2,12 +2,26 @@
 
 > AI-powered crop recommendation with real-world accuracy. Built with actual FAO fertilizer data, not synthetic toy sets.
 
+SeedBrain is an AI-powered crop recommendation desktop app for Python and sustainable agriculture. It uses XGBoost trained on real FAO soil and climate data (2,900 samples, 29 crops, 83% accuracy) with a CustomTkinter interface, offline explanations served by a local GGUF model via llama.cpp, interactive follow-up chat, fallback explanations and dataset analysis tools.
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10+-blue.svg)](https://www.python.org/downloads/)
 [![Release](https://img.shields.io/github/v/release/Exo-del/SeedBrain-CRS?filter=CRS_V2.5_Lite-*&label=latest)](https://github.com/Exo-del/SeedBrain-CRS/releases)
 [![Docker](https://img.shields.io/badge/docker-ready-2496ed.svg?logo=docker)](Dockerfile)
 
 A progression from synthetic toy data → real-world reliable crop recommendation.
+
+---
+
+## Results and proof
+
+- **83% exact match** on 29 real agronomy test cases (up from 17% with synthetic training data), with **100% top-3 accuracy**.
+- **2,900 real samples × 29 crops × 7 features** built from FAO/IFA FUBC fertilizer surveys, WorldClim 2.1 climate normals and crop-specific pH ranges.
+- **Pre-trained model artifacts in every release** — `seedbrain.tar.gz`, `seedbrain.zip` and `checksums.txt` let anyone run the app without cloning or training.
+- **Local, explainable AI** — offline GGUF explanations through llama.cpp, interactive follow-up chat and fallback explanations, with no cloud dependency for the core recommendation.
+- **Reproducible pipeline** — data preparation, training, evaluation and release scripts, plus full academic documentation in [`CRS_V2.5_Lite/README.md`](CRS_V2.5_Lite/README.md).
+
+See [Real-World Performance](#real-world-performance) for the full metrics table and [Releases](#releases) for downloadable builds.
 
 ---
 
@@ -143,6 +157,17 @@ git push origin CRS_V2.5_Lite-20260713
 ```
 
 Release artifacts include: `main.py`, pre-trained `xgboost_model.pkl`, `label_encoder.pkl`, `crop_ranges.json`, `dataset/`, `requirements.lock` (pinned deps), and checksums.
+
+---
+
+## Contributing
+
+Contributions are welcome — bug reports, dataset improvements, UI fixes and documentation updates. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request, and follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+- **Issues:** https://github.com/Exo-del/SeedBrain-CRS/issues
+- **Releases:** https://github.com/Exo-del/SeedBrain-CRS/releases
+- **Author:** Mohamed Alouhmy — <https://exo-del.github.io/>
+- **More projects:** [fsac-wrapper](https://github.com/Exo-del/fsac-wrapper) · [portfolio](https://exo-del.github.io/)
 
 ---
 
